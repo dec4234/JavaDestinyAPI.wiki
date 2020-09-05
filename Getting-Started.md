@@ -18,3 +18,14 @@ for(BungieUser bu : api.getUsersWithName("dec4234")) {
 ```
 
 It is good practice to check if the user is valid prior to getting information about them, as users can have an account on bungie.net without actually having any destiny profile information to get.
+
+How about all of the members of a specific clan?
+```java
+for(BungieUser bu : da.getClan("Heavenly Mayhem").getMembers()) {
+	if(bu.isValidUser()) {
+		System.out.println(bu.getDisplayName() + " " + bu.getDaysSinceLastPlayed());
+	}
+}
+```
+
+Getting all of the members of a clan is a slow process, as it takes ~500ms per user in the clan. I am looking for ways to make these mass actions faster.

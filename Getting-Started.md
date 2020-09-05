@@ -1,4 +1,8 @@
-Here you can learn what is required for starting work with the API. The core class is called DestinyAPI, this is where you set your api key, and optionally: the client id, secret, and oauth code.
+### Here you can learn what is required for starting work with the API. 
+
+First, you will need to create an application on bungie.net to get your API key. https://www.bungie.net/en/Application Then you can use that API key in the code below.
+
+The core class is called DestinyAPI, this is where you set your api key, and optionally: the client id, secret, and oauth code.
 ```java
 DestinyAPI api = new DestinyAPI().setApiKey("YOUR_API_KEY_HERE").setClientID("CLIENT_ID").setClientSecret("CLIENT_SECRET").setOauthCode("OAUTH_CODE");
 ```

@@ -30,3 +30,80 @@ Once you have stored the initial access and refresh token, call HttpUtils#setTok
 
 Questions?
 The entire process is demonstrated on this site if you need more context: [https://lowlidev.com.au/destiny/authentication-2](https://lowlidev.com.au/destiny/authentication-2)
+
+OAuthManager Example
+
+`
+
+public class JavaDestinyAPIMain extends OAuthManager {
+	
+	private File file = new File(Paths.get("").toAbsolutePath() + "\\oauth.json");
+	private JsonObject jsonObject;
+
+	public JavaDestinyAPIMain() {
+		try {
+			if (!file.exists()) {
+				file.createNewFile();
+			}
+
+			try {
+				jsonObject = new JsonParser().parse(new FileReader(file.getAbsolutePath())).getAsJsonObject();
+			} catch (IllegalStateException exception) { // If the file is empty or corrupted
+				jsonObject = new JsonObject();
+			}
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+	}
+
+	@Override
+	public String getAccessToken() {
+		if(jsonObject.has("access-token")) {
+			return jsonObject.get("access-token").getAsString();
+		}
+
+		return null;
+	}
+
+	@Override
+	public String getRefreshToken() {
+		if(jsonObject.has("refresh-token")) {
+			return jsonObject.get("refresh-token").getAsString();
+		}
+
+		return null;
+	}
+
+	@Override
+	public String getAPIToken() {
+		return DestinyAPI.getApiKey();
+	}
+
+	@Override
+	public void setAccessToken(String accessToken) {
+		jsonObject.addProperty("access-token", accessToken);
+		save();
+	}
+
+	@Override
+	public void setRefreshToken(String refreshToken) {
+		jsonObject.addProperty("refresh-token", refreshToken);
+		save();
+	}
+
+	@Override
+	public void setAPIToken(String apiToken) {
+
+	}
+
+	public void save() {
+		try (FileWriter fileWriter = new FileWriter(file.getAbsolutePath())) {
+			fileWriter.write(jsonObject.toString());
+			fileWriter.flush();
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+	}
+}
+
+`

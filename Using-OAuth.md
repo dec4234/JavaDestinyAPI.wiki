@@ -33,8 +33,7 @@ The entire process is demonstrated on this site if you need more context: [https
 
 OAuthManager Example
 
-`
-
+```java
 public class JavaDestinyAPIMain extends OAuthManager {
 	
 	private File file = new File(Paths.get("").toAbsolutePath() + "\\oauth.json");
@@ -106,4 +105,4 @@ public class JavaDestinyAPIMain extends OAuthManager {
 	}
 }
 
-`
+```

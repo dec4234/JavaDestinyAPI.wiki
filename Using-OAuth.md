@@ -3,7 +3,7 @@ OAuth is an authentication system used by various APIs, including the Bungie.net
 
 ## Step 1: Retrieving Client ID and Client Secret
 Proceed to [https://bungie.net/developer](https://bungie.net/developer) and retrieve your application's secret and id. Both of these will be needed to generate the OAuth token we need in a future step.
-HINT: Your application must be set to OAuth type: Confidential. 
+_HINT: Your application must be set to OAuth type: Confidential._
 
 ## Step 2: Setting up OAuthManager
 The OAuthManager is a set of methods that allow the program to interface with your method of storage to store various information (such as the access and refresh tokens that we will be getting shortly).
@@ -24,9 +24,9 @@ Some info:
 - The Access Token lasts 1 hour after it is generated
 - The Refresh Token lasts 90 days, it may be refreshed any time to reset that timer, but it is completely nullified 1 year after it was initially generated. At which time you must start again from Step 3.
 
-Once you are ready call HttpUtils#setTokenViaAuth(); (Only the first time)
+Once you are ready call `HttpUtils#setTokenViaAuth();` (Only the first time)
 
-Once you have stored the initial access and refresh token, call HttpUtils#setTokenViaRefresh(); (Only when you need to)
+Once you have stored the initial access and refresh token, call `HttpUtils#setTokenViaRefresh();` (Only when you need to)
 
 Questions?
 The entire process is demonstrated on this site if you need more context: [https://lowlidev.com.au/destiny/authentication-2](https://lowlidev.com.au/destiny/authentication-2)
